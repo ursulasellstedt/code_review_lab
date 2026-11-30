@@ -7,12 +7,12 @@ public class Search {
    
     public static void main(String[] args){
         // error message if wrong nbr of args
-        if(args.length < 2 || args.length > 2){
+        if(args.length != 2){
             System.out.println("Error, wrong nbr of args");
             return;
         }
 
-        String w = args[0];
+        String w = args[0].toLowerCase();
         Path file = Path.of(args[1]);
 
 
@@ -24,7 +24,7 @@ public class Search {
             while(line != null){
                 // to lowercase so letters size don't matter
                 String lowLine = line.toLowerCase();
-                if(lowLine.contains(w.toLowerCase())){
+                if(lowLine.contains(w)){
                     System.out.println(line);
                 }
 
